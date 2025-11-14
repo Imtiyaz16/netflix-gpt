@@ -1,12 +1,25 @@
 import React from 'react'
+import Browse from './Browse'
+import Login from './Login'
+import {createBrowserRouter, RouterProvider} from 'react-router-dom';
 
 const Body = () => {
+
+  const appRouter=createBrowserRouter([
+    {
+      path: "/",
+      element: <Login/>
+    },
+    {
+      path: "/browse",
+      element: <Browse/>
+    }
+  ])
+
   return (
-     <h1 className="text-3xl font-bold underline">
-      Hello world!
-      This is body component
-      i have did commit 
-    </h1>
+    <div>
+      <RouterProvider router={appRouter}/>
+    </div>
   )
 }
 
